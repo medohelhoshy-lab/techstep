@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><meta charset="utf-8">
+<meta name="robots" content="noindex">
+<title>TechStep</title>
+<body style="font-family:system-ui,sans-serif;text-align:center;padding:3rem">
+<p>جارٍ التحويل إلى TechStep…</p>
+<p><a id="m" href="https://elhoshy-tech.medohelhoshy.workers.dev/">اضغط هنا لو لم يتحوّل تلقائيًا</a></p>
+<script>
+var FALLBACK="https://elhoshy-tech.medohelhoshy.workers.dev",BASE="/techstep";
+fetch(BASE+"/target.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).catch(function(){return null}).then(function(j){
+var t=(j&&typeof j.url=="string"&&/^https:\/\//.test(j.url))?j.url.replace(/\/+$/,""):FALLBACK;
+var p=location.pathname;
+if(p.indexOf(BASE+"/")===0){p=p.slice(BASE.length)}else if(p===BASE){p="/"}
+var u=t+p+location.search+location.hash;
+document.getElementById("m").href=u;
+location.replace(u);
+});
+</script>
